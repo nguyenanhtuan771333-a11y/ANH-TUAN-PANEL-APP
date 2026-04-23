@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>RED PHANTOM · AIMBOT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- KEY OVERLAY -->
+<div id="keyOverlay" class="key-overlay">
+    <div class="key-card">
+        <h2>🔴 ACCESS KEY</h2>
+        <input type="text" id="licenseKeyInput" placeholder="Nhập key ngày hoặc tháng..." autocomplete="off">
+        <button id="validateKeyBtn" class="key-btn">UNLOCK MENU</button>
+        <div id="keyErrorMsg" class="error-msg"></div>
+        <div style="margin-top: 14px; font-size: 12px; color:#a55;">🔑 DAY-2304 (ngày) | MONTH-APR (tháng) | DEMO666</div>
+    </div>
+</div>
+
+<!-- MAIN MENU -->
+<div id="mainMenu" class="menu-container" style="display: none;">
+    <div class="menu-header">
+        <div class="title-glow">
+            <span>🔥</span> RED PHANTOM · AIMBOT
+        </div>
+        <div class="sub">
+            <span>⚡ silent execution | red/black edition</span>
+            <span id="activeKeyType" class="key-badge">🔑 --</span>
+        </div>
+    </div>
+
+    <div class="tab-bar">
+        <button class="tab-btn active" data-tab="aim">🎯 Aimbot</button>
+        <button class="tab-btn" data-tab="visuals">👁️ Visuals</button>
+        <button class="tab-btn" data-tab="misc">⚙️ Misc</button>
+        <button class="tab-btn" data-tab="settings">🔧 Settings</button>
+    </div>
+
+    <!-- AIMBOT PANEL -->
+    <div class="panel active-panel" id="panel-aim">
+        <div class="master-row">
+            <span class="master-label">🔘 MASTER SWITCH</span>
+            <div id="masterToggle" class="toggle-switch active"><div class="toggle-knob"></div></div>
+        </div>
+        <div class="setting-item">
+            <span class="setting-label">⚙️ Aimbot config</span>
+            <select id="aimConfigSelect" class="custom-select">
+                <option value="Global" selected>🌐 Global</option>
+                <option value="Rifle">🔫 Rifle</option>
+                <option value="Sniper">🎯 Sniper</option>
+            </select>
+        </div>
+        <div class="setting-item">
+            <span class="setting-label">✅ Enabled</span>
+            <div id="aimEnabledToggle" class="toggle-switch active"><div class="toggle-knob"></div></div>
+        </div>
+        <div class="setting-item">
+            <span class="setting-label">🎯 Aiming method</span>
+            <select id="aimMethodSelect" class="custom-select">
+                <option value="Silent aimbot" selected>Silent aimbot</option>
+                <option value="Normal aimbot">Normal aimbot</option>
+            </select>
+        </div>
+        <div class="setting-item">
+            <span class="setting-label">🎨 Show FOV circle</span>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div id="fovCircleToggle" class="toggle-switch active"><div class="toggle-knob"></div></div>
+                <div id="fovCirclePreview" class="circle-demo"></div>
+            </div>
+        </div>
+        <div class="setting-item">
+            <span class="setting-label">🚫 Ignore types</span>
+            <select id="ignoreTypesSelect" class="custom-select">
+                <option value="Invisible, Knocked" selected>Invisible, Knocked</option>
+                <option value="Teammates only">Teammates only</option>
+            </select>
+        </div>
+        <div class="setting-item" style="flex-direction: column; align-items: flex-start;">
+            <span class="setting-label">💀 HITBOX PRIORITY</span>
+            <div class="hitbox-group" id="hitboxGroup">
+                <div data-hit="Head" class="hitbox-chip active">🎯 Head</div>
+                <div data-hit="Neck" class="hitbox-chip">🦷 Neck</div>
+                <div data-hit="Chest" class="hitbox-chip">❤️ Chest</div>
+                <div data-hit="Stomach" class="hitbox-chip">🥩 Stomach</div>
+                <div data-hit="Limbs" class="hitbox-chip">🦵 Limbs</div>
+            </div>
+            <div class="key-badge" style="margin-top: 8px;" id="hitboxDisplay">Current: Head</div>
+        </div>
+    </div>
+
+    <!-- VISUALS PANEL -->
+    <div class="panel" id="panel-visuals">
+        <h4>🔴 ESP & RENDER</h4>
+        <div class="setting-item"><span class="setting-label">👥 Enemy ESP</span><div id="espToggle" class="toggle-switch active"><div class="toggle-knob"></div></div></div>
+        <div class="setting-item"><span class="setting-label">📦 Box style</span><select id="boxStyleSelect" class="custom-select"><option>2D Corner</option><option selected>3D Bounding</option></select></div>
+        <div class="setting-item"><span class="setting-label">🩸 Skeleton</span><div id="skeletonToggle" class="toggle-switch"><div class="toggle-knob"></div></div></div>
+        <div class="setting-item"><span class="setting-label">📏 Distance & Health</span><div id="infoToggle" class="toggle-switch active"><div class="toggle-knob"></div></div></div>
+        <div class="setting-item"><span class="setting-label">✨ Glow / Chams</span><select id="glowSelect" class="custom-select"><option>Disabled</option><option selected>Red Glow</option></select></div>
+    </div>
+
+    <!-- MISC PANEL -->
+    <div class="panel" id="panel-misc">
+        <h4>🔥 EXTRA TOOLS</h4>
+        <div class="setting-item"><span class="setting-label">🧹 Triggerbot</span><div id="triggerToggle" class="toggle-switch"><div class="toggle-knob"></div></div></div>
+        <div class="setting-item"><span class="setting-label">🎯 Auto Shoot</span><div id="autoShootToggle" class="toggle-switch"><div class="toggle-knob"></div></div></div>
+        <div class="setting-item"><span class="setting-label">📊 No Recoil</span><div id="noRecoilToggle" class="toggle-switch"><div class="toggle-knob"></div></div></div>
+        <div class="setting-item"><span class="setting-label">🕶️ Radar hack</span><div id="radarToggle" class="toggle-switch active"><div class="toggle-knob"></div></div></div>
+        <div class="setting-item"><span class="setting-label">💬 Bhop assistance</span><div id="bhopToggle" class="toggle-switch"><div class="toggle-knob"></div></div></div>
+    </div>
+
+    <!-- SETTINGS PANEL -->
+    <div class="panel" id="panel-settings">
+        <h4>⚙️ RED CONFIG</h4>
+        <div class="setting-item"><span class="setting-label">🎨 Menu opacity</span><select id="opacitySelect" class="custom-select"><option>80%</option><option selected>90%</option><option>100%</option></select></div>
+        <div class="setting-item"><span class="setting-label">🖱️ Keybind display</span><select id="keybindSelect" class="custom-select"><option>Compact</option><option selected>Full</option></select></div>
+        <div class="setting-item"><span class="setting-label">💾 Save/Load config</span><div class="setting-control"><button id="saveConfigBtn" class="small-btn">💾 Save</button><button id="loadConfigBtn" class="small-btn">🔄 Load</button><button id="resetConfigBtn" class="small-btn">⚡ Reset</button></div></div>
+        <div class="setting-item"><span class="setting-label">🔔 Notifications</span><div id="notifToggle" class="toggle-switch active"><div class="toggle-knob"></div></div></div>
+        <div class="note" id="toastMessage">✅ Authorized · full access</div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
